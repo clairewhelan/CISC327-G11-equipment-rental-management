@@ -32,6 +32,17 @@ check equipment in/out:
 This UI is separate from the JSON API below — it's there so you can see the
 app working without a REST client, and calls the same in-memory store.
 
+## Docker
+
+From the `equipment-rental-management` directory, build and run the container:
+
+```bash
+docker build -t cisc327-a4 .
+docker run --rm -p 5000:5000 cisc327-a4
+```
+
+NOTE: In-memory data does not persist after the container stops.
+
 ## Entities
 
 - **Equipment**: `id, name, category, total_units, available_units`
@@ -64,3 +75,7 @@ app working without a REST client, and calls the same in-memory store.
 pytest
 ```
 
+## End-to-End Tests
+```bash
+python -m pytest tests/e2e -v --headed
+```
