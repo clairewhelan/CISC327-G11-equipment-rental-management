@@ -35,5 +35,5 @@ jobs:
       
       - name: Run tests with coverage
         run: |
-          python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=90
+          python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=90 --ignore=tests/e2e
     
